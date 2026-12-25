@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Merry Christmas | ROBY THATHA</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background: linear-gradient(135deg, #061526, #142d46, #071426);
+            color: white;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        .lights {
+            color: #ffd979;
+            font-size: 28px;
+            letter-spacing: 12px;
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            font-size: clamp(38px, 8vw, 75px);
+            color: #ffd979;
+            text-shadow: 0 0 25px #d69b37;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-size: clamp(24px, 5vw, 38px);
+            margin-bottom: 20px;
+        }
+
+        .message {
+            max-width: 650px;
+            font-size: 19px;
+            line-height: 1.9;
+            color: #e5eaf0;
+            margin: 15px auto;
+        }
+
+        .gold {
+            color: #ffd979;
+        }
+
+        .button {
+            margin-top: 30px;
+            padding: 15px 30px;
+            border: 2px solid #ffd979;
+            border-radius: 30px;
+            background: transparent;
+            color: #ffd979;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #ffd979;
+            color: #071426;
+            transform: scale(1.05);
+        }
+
+        #surprise {
+            display: none;
+            margin-top: 30px;
+            color: #ffd979;
+            font-size: 23px;
+            line-height: 1.7;
+            animation: appear 1s ease;
+        }
+
+        footer {
+            padding: 25px;
+            color: #b9c4d2;
+            font-size: 14px;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .snow {
+            position: fixed;
+            top: -20px;
+            color: white;
+            font-size: 18px;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+
+        .gallery {
+            padding: 60px 20px;
+            background: #0b1c30;
+        }
+
+        .gallery h2 {
+            color: #ffd979;
+            font-size: 35px;
+        }
+
+        .gallery-intro {
+            margin: 15px 0 35px;
+            color: #e5eaf0;
+        }
+
+        .photo-grid {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .photo-grid img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border: 3px solid #ffd979;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .photo-grid img:hover {
+            transform: scale(1.03);
+        }
+
+        @media (max-width: 600px) {
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+         {
+            padding: 70px 20px;
+            background: linear-gradient(135deg, #10243b, #071426);
+        }
+
+         h2 {
+            color: #ffd979;
+            margin-bottom: 35px;
+        }.letter-section
+
+        .letter-card {
+            max-width: 650px;
+            margin: auto;
+            padding: 40px;
+            background: #fff8e9;
+            color: #263449;
+           border: 3px solid #ffd979;
+            border-radius: 18px;
+            box-shadow: 0 0 20px rgba(255, 217, 121, 0.5);
+            text-align: left;
+            line-height: 1.9;
+        }
+
+        .letter-icon {
+            text-align: center;
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .letter-card h3 {
+            color: #9b6a20;
+            margin-bottom: 15px;
+        }
+
+        .letter-card p {
+            color: #263449;
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .letter-card .letter-ending {
+            color: #9b6a20;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .letter-card {
+                padding: 25px;
+            }
+        }
+#welcome-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, #061526, #173653);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+#welcome-screen h1 {
+    color: #ffd979;
+    font-size: 42px;
+}
+
+#welcome-screen h2 {
+    margin: 20px;
+    color: white;
+}
+
+#welcome-screen p {
+    color: white;
+    font-size: 19px;
+}
+
+#welcome-screen button {
+    margin-top: 30px;
+    padding: 16px 28px;
+    border: 2px solid #ffd979;
+    border-radius: 30px;
+    background: #ffd979;
+    color: #071426;
+    font-size: 17px;
+    cursor: pointer;
+}
+.christmas-tree {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.christmas-tree .star {
+    font-size: 45px;
+    animation: sparkle 1.5s infinite alternate;
+}
+
+.christmas-tree .tree {
+    font-size: 110px;
+    filter: drop-shadow(0 0 20px gold);
+}
+
+.christmas-tree p {
+    color: #ffd979;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+@keyframes sparkle {
+    from {
+        opacity: 0.5;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+#welcome-screen .gold {
+    color: #ffd979;
+    text-shadow: 0 0 15px #ffd979;
+}
+#welcome-screen h2.gold {
+    color: #ffd979 !important;
+    text-shadow: 0 0 15px #ffd979, 0 0 30px #ffd979;
+}
+.christmas-tree {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.christmas-tree .star {
+    font-size: 45px;
+    animation: sparkle 1.5s infinite alternate;
+}
+
+.christmas-tree .tree {
+    font-size: 110px;
+    filter: drop-shadow(0 0 20px gold);
+}
+
+.christmas-tree p {
+    color: #ffd979;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+@keyframes sparkle {
+    from {
+        opacity: 0.5;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+.photo-card {
+    text-align: center;
+}
+
+.photo-caption {
+    color: #ffd979;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+.letter-reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 2s ease, transform 2s ease;
+}
+.letter-reveal.show-letter {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+    </style>
+</head>
+
+<body>
+<div id="welcome-screen">
+    <h1>🎄 MERRY CHRISTMAS 🎄</h1>
+    <h2 class="gold">Dear ROBY THATHA ❤️</h2>
+    <p>A special gift is waiting for you!</p>
+
+    <button onclick="openGift()">
+        OPEN YOUR CHRISTMAS GIFT 🎁
+    </button>
+</div>
+<div class="christmas-tree">
+    <div class="star">⭐</div>
+    <div class="tree">🎄</div>
+    <p>Merry Christmas!</p>
+</div>
+<div class="christmas-tree">
+    <div class="star">⭐</div>
+    <div class="tree">🎄</div>
+    <p>Merry Christmas!</p>
+</div>
+    <section class="hero">
+
+        <div class="lights">✦ ❄ ✦ ❄ ✦</div>
+
+        <h1>MERRY CHRISTMAS</h1>
+
+        <h2><span class="gold">Dear ROBY THATHA ❤️</span></h2>
+
+        <p class="message">
+            Christmas is a time for love, happiness
+            and beautiful memories.
+            <br><br>
+            This little website is made with lots of love,
+            especially for you.
+            <br><br>
+            May your Christmas be filled with joy,
+            peace and endless blessings.
+        </p>
+
+        <p class="gold">With lots of love ❤️</p>
+
+        <button class="button" onclick="showSurprise()">
+            Open Your Christmas Surprise 🎁
+        </button>
+
+        <div id="surprise">
+            You are one of our family's greatest blessings!
+            <br>
+            Merry Christmas, Thatha! ❤️🎄
+        </div>
+
+    </section>
+
+    <section class="gallery">
+        <h2>Our Beautiful Memories ❤️</h2>
+
+        <p class="gallery-intro">
+            Every picture tells a beautiful family story.
+        </p>
+
+        <div class="photo-grid">
+            <div class="photo-card">
+    <img src="images/photo1.jpg" alt="Family memory 1">
+    <p class="photo-caption">A beautiful memory with family ❤️</p>
+</div>
+            <div class="photo-card">
+    <img src="images/photo2.jpg" alt="Family memory 2">
+    <p class="photo-caption">Together is our favourite place ❤️</p>
+</div>
+<div class="photo-card">
+    <img src="images/photo3.jpg" alt="Family memory 3">
+    <p class="photo-caption">Moments we'll treasure forever ❤️</p>
+</div>
+           <div class="photo-card">
+    <img src="images/photo4.jpg" alt="Family memory 4">
+    <p class="photo-caption">Our happiest moments together ❤️</p>
+</div>
+<div class="photo-card">
+    <img src="images/photo4.jpg" alt="Family memory 4">
+    <p class="photo-caption">Our happiest moments together ❤️</p>
+</div>
+           <div class="photo-card">
+    <img src="images/photo5.jpg" alt="Family memory 5">
+    <p class="photo-caption">A memory worth keeping forever ❤️</p>
+</div>
+            <div class="photo-card">
+    <img src="images/photo6.jpg" alt="Family memory 6">
+    <p class="photo-caption">Family, love and unforgettable memories ❤️</p>
+</div>
+            <div class="photo-card">
+    <img src="images/photo7.jpg" alt="Family memory 7">
+    <p class="photo-caption">Every moment with you is special ❤️</p>
+</div>
+           <div class="photo-card">
+    <img src="images/photo8.jpg" alt="Family memory 8">
+    <p class="photo-caption">Forever grateful for these memories ❤️</p>
+</div>
+        </div>
+    </section>
+
+    <section class="letter-section">
+        <h2>A Little Letter From My Heart ❤️</h2>
+
+        <div class="letter-card letter-reveal">
+            <div class="letter-icon">💌</div>
+
+            <h3>Dear Roby Thatha,</h3>
+
+            <p>
+                You are such a special part of our family.
+                Every moment spent with you becomes a beautiful memory.
+            </p>
+
+            <p>
+                Your love, care and presence mean so much to us.
+                No matter how far life takes us, family memories
+                will always keep us close.
+            </p>
+
+            <p>
+                I made this little website especially for you.
+                I hope it brings a smile to your face!
+            </p>
+
+            <p class="letter-ending">
+                Merry Christmas, Thatha! ❤️
+                <br>
+                With lots of love.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        Made with ❤️ especially for ROBY THATHA
+    </footer>
+
+    <script>
+        function toggleMusic() {
+    const music = document.getElementById("christmasMusic");
+    const button = document.getElementById("musicButton");
+
+    if (music.paused) {
+        music.play();
+        button.innerHTML = "⏸ Pause Christmas Music";
+    } else {
+        music.pause();
+        button.innerHTML = "🎵 Play Christmas Music";
+    }
+}
+        function openGift() {
+    document.getElementById("welcome-screen").style.display = "none";
+
+    const music = document.getElementById("christmasMusic");
+    const button = document.getElementById("musicButton");
+
+    music.play().then(() => {
+        button.innerHTML = "⏸ Pause Christmas Music";
+    }).catch(() => {
+        button.innerHTML = "🎵 Play Christmas Music";
+    });
+}
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+
+    const letter = document.querySelector(".letter-reveal");
+    letter.classList.add("show-letter");
+}
+
+        function createSnowflake() {
+            const snow = document.createElement("div");
+            snow.className = "snow";
+            snow.innerHTML = "❄";
+            snow.style.left = Math.random() * 100 + "vw";
+            snow.style.animationDuration = (3 + Math.random() * 5) + "s";
+            snow.style.opacity = Math.random();
+            document.body.appendChild(snow);
+
+            setTimeout(() => {
+                snow.remove();
+            }, 8000);
+        }
+
+        setInterval(createSnowflake, 250);
+    </script>
+<audio id="christmasMusic" loop>
+    <source src="christmas.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="toggleMusic()" id="musicButton">
+    🎵 Play Christmas Music
+</button>
+</body>
+</html>
